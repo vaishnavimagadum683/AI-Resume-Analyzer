@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <h1>AI Resume Analyzer</h1>
+            </div>
+            <p class="subtitle">Get instant AI-powered insights on your resume</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-card">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h2>Upload Your Resume</h2>
+                    <p>Drop your resume here or click to browse</p>
+                    <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" hidden>
+                    <button class="upload-btn" onclick="document.getElementById('resumeFile').click()">
+                        <i class="fas fa-upload"></i>
+                        Choose File
+                    </button>
+                    <div class="file-info" id="fileInfo" style="display: none;">
+                        <i class="fas fa-file-alt"></i>
+                        <span id="fileName"></span>
+                        <button class="remove-file" onclick="removeFile()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analysis Section -->
+            <section class="analysis-section" id="analysisSection" style="display: none;">
+                <div class="analysis-header">
+                    <h2><i class="fas fa-chart-line"></i> Analysis Results</h2>
+                    <div class="overall-score">
+                        <div class="score-circle">
+                            <span id="overallScore">85</span>
+                            <small>%</small>
+                        </div>
+                        <p>Overall Score</p>
+                    </div>
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <i class="fas fa-user-tie"></i>
+                            <h3>Professional Summary</h3>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: 78%"></div>
+                        </div>
+                        <span class="score-text">78%</span>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <i class="fas fa-cogs"></i>
+                            <h3>Skills Match</h3>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: 92%"></div>
+                        </div>
+                        <span class="score-text">92%</span>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <i class="fas fa-briefcase"></i>
+                            <h3>Experience</h3>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: 85%"></div>
+                        </div>
+                        <span class="score-text">85%</span>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-header">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>Education</h3>
+                        </div>
+                        <div class="score-bar">
+                            <div class="score-fill" style="width: 88%"></div>
+                        </div>
+                        <span class="score-text">88%</span>
+                    </div>
+                </div>
+
+                <!-- Detailed Analysis -->
+                <div class="detailed-analysis">
+                    <div class="analysis-tabs">
+                        <button class="tab-btn active" onclick="showTab('strengths')">
+                            <i class="fas fa-thumbs-up"></i> Strengths
+                        </button>
+                        <button class="tab-btn" onclick="showTab('improvements')">
+                            <i class="fas fa-exclamation-triangle"></i> Improvements
+                        </button>
+                        <button class="tab-btn" onclick="showTab('keywords')">
+                            <i class="fas fa-tags"></i> Keywords
+                        </button>
+                    </div>
+
+                    <div class="tab-content active" id="strengths">
+                        <div class="insight-list">
+                            <div class="insight-item positive">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Strong Technical Skills</h4>
+                                    <p>Your resume showcases relevant programming languages and frameworks</p>
+                                </div>
+                            </div>
+                            <div class="insight-item positive">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <h4>Clear Work Experience</h4>
+                                    <p>Well-structured experience section with quantifiable achievements</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="improvements">
+                        <div class="insight-list">
+                            <div class="insight-item warning">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <div>
+                                    <h4>Add More Keywords</h4>
+                                    <p>Include industry-specific keywords to improve ATS compatibility</p>
+                                </div>
+                            </div>
+                            <div class="insight-item warning">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <div>
+                                    <h4>Quantify Achievements</h4>
+                                    <p>Add more numbers and metrics to demonstrate impact</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="keywords">
+                        <div class="keywords-section">
+                            <div class="keyword-category">
+                                <h4>Found Keywords</h4>
+                                <div class="keyword-tags">
+                                    <span class="keyword-tag found">JavaScript</span>
+                                    <span class="keyword-tag found">React</span>
+                                    <span class="keyword-tag found">Node.js</span>
+                                    <span class="keyword-tag found">Python</span>
+                                </div>
+                            </div>
+                            <div class="keyword-category">
+                                <h4>Missing Keywords</h4>
+                                <div class="keyword-tags">
+                                    <span class="keyword-tag missing">TypeScript</span>
+                                    <span class="keyword-tag missing">AWS</span>
+                                    <span class="keyword-tag missing">Docker</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="downloadReport()">
+                        <i class="fas fa-download"></i>
+                        Download Report
+                    </button>
+                    <button class="btn btn-secondary" onclick="analyzeAnother()">
+                        <i class="fas fa-redo"></i>
+                        Analyze Another
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <h3>Analyzing Your Resume...</h3>
+                <p>Our AI is processing your document</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
